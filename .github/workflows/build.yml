@@ -21,16 +21,15 @@ jobs:
           sudo apt-get install -y \
             git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config \
             zlib1g-dev libncurses5 libncursesw5 libtinfo5 cmake libffi-dev libssl-dev \
-            build-essential
+            build-essential wget
           pip install --upgrade pip
-          pip install --upgrade Cython==0.29.36 buildozer
-
-      - name: Set Environment Variables
-        run: |
-          echo "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64" >> $GITHUB_ENV
+          pip install --upgrade Cython==0.29.33 buildozer
 
       - name: Run Buildozer
         run: |
+          # ایجاد پوشه برای جلوگیری از تداخل
+          mkdir -p .buildozer
+          # اجرای بیلدوزر با تنظیم دستی پارامترهای اندروید در صورت نیاز
           buildozer -v android debug
 
       - name: Upload APK
