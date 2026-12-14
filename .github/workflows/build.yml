@@ -10,4 +10,25 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5 libncursesw5 libtinfo5 cmake libffi-dev libssl-dev build-essential wget android-sdk-platform-tools
+          pip install --upgrade pip
+          pip install --upgrade Cython==0.29.33 buildozer
+
+      - name: Run Buildozer
+        run: |
+          export PATH=$PATH:/usr/lib/android-sdk/platform-tools
+          buildozer -v android debug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-apk
+          path: bin/*.apk
