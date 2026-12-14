@@ -22,6 +22,13 @@ jobs:
           pip install --upgrade pip
           pip install --upgrade Cython==0.29.33 buildozer
 
-      - name: Clean and Run Buildozer
+      - name: Run Buildozer
         run: |
-          # حذف تمام فایل‌های قب
+          rm -rf .buildozer
+          buildozer -v android debug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MY_APP_APK  # نام را تغییر دادم که متفاوت باشد
+          path: bin/*.apk
